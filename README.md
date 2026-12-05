@@ -21,6 +21,10 @@
 > **Data note:** All data and assumptions are simulated or illustrative (capex, PPA prices, yields). The conclusions show how the method works, not what any real project is worth.
 
 ## How we got there
+
+> **[Open the live dashboard](https://devk-stack.github.io/Solar-portfolio-DCF/dashboard.html)** · [Excel models](excel/) · [Tableau-ready extracts](tableau/) · [Charts](charts/)
+
+![Key chart](charts/01_project_npv.png)
 1. Simulate 1.05M hourly generation rows (12 sites x 10 weather years) and aggregate them in DuckDB SQL to P50/P90 annual yield (`queries.sql`).
 2. Build a 30-year project DCF per site: PPA revenue with escalator and degradation, O&M, 5-year MACRS depreciation, 30% ITC, 21% tax, 7.5% WACC (`model.py`).
 3. Choose the project set that maximises NPV within the capital budget (exhaustive search over 4,095 combinations).
