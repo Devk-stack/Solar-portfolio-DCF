@@ -77,7 +77,7 @@ ax.set_yticks(y); ax.set_yticklabels([f"{r.project_id} {r['name']}" for _,r in S
 theme.titled(fig,f"All {n_all} projects clear the 7.5% hurdle at P50 yield, but {n_neg90} destroys value at P90","Project NPV and IRR (P50), with NPV at P90 yield; sorted by NPV per dollar of capex",SRC); theme.save(fig,D("charts","01_project_npv.png"))
 fig,ax=plt.subplots(figsize=(8.5,4.6)); yy=np.arange(len(T))[::-1]
 ax.barh(yy,T.downside/1e6,color=theme.RED,height=.55); ax.barh(yy,T.upside/1e6,color=theme.BLUE,height=.55); ax.axvline(0,color=theme.NAVY,lw=1)
-ax.set_yticks(yy); ax.set_yticklabels(T.driver,fontsize=9); ax.set_xlabel("Change in portfolio NPV vs base ($M)"); ax.grid(axis="y",visible=False)
+ax.set_yticks(yy); ax.set_yticklabels(T.driver,fontsize=9); ax.set_xlabel("Change in portfolio NPV vs base ($M)"); ax.set_xlim(-175,165); ax.grid(axis="y",visible=False)
 for yi,(_,r) in zip(yy,T.iterrows()): ax.text(r.upside/1e6+3,yi,f"+{r.upside/1e6:.0f}",va="center",fontsize=8,color=theme.BLUE); ax.text(r.downside/1e6-3,yi,f"{r.downside/1e6:.0f}",va="center",ha="right",fontsize=8,color=theme.RED)
 theme.titled(fig,f"A 10% swing in PPA price or yield moves portfolio NPV by ${T.upside.iloc[0]/1e6:.0f}M, more than capex or a 1-point rate change","Sensitivity of selected-portfolio NPV to one-at-a-time changes",SRC); theme.save(fig,D("charts","02_tornado.png"))
 fig,ax=plt.subplots(figsize=(8.5,4.6)); ax.hist(port/1e6,bins=60,color=theme.SKY,edgecolor="white")
