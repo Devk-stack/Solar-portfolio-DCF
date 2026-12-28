@@ -2,30 +2,30 @@ def write(path,title,answer,findings,recs,method,data_src,files,run,caveat=None,
     f="\n".join(f"{i}. {x}" for i,x in enumerate(findings,1)); r="\n".join(f"- {x}" for x in recs)
     fl="\n".join(f"| `{a}` | {b} |" for a,b in files)
     cav=f"\n> **Data note:** {caveat}\n" if caveat else ""
-    tag="> **Simulated data:** all figures in this project are generated for demonstration and clearly do not describe a real organization.\n" if synthetic else ""
+    tag="> **Simulated data.** I generated the data for this project; it does not describe a real company.\n" if synthetic else ""
     open(path,"w").write(f"""# {title}
 
 {tag}
-## The answer
-{answer}
+## Summary
+{answer.replace('**','')}
 
-## What we found
+## Findings
 {f}
 
-## What we recommend
+## Recommendations
 {r}
 {cav}
-## How we got there
+## Method
 {method}
 
 **Data:** {data_src}
 
-## What is in this folder
+## Files
 | File | Purpose |
 |---|---|
 {fl}
 
-## Reproduce
+## Run it
 ```bash
 {run}
 ```
